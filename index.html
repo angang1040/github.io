@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電気と磁力 わくわく実験ラボ｜小学5年生・中学受験理科</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- トップヘッダー -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <span class="mini-mag-n">N</span><span class="mini-mag-s">S</span>
+        </div>
+        <div>
+          <h1 class="brand-title">電気と磁力 わくわく実験ラボ</h1>
+          <p class="brand-sub">小学5年生・中学受験りか「じしゃく・電流の磁界・電磁石」を見て動かしてマスター！</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="sound-toggle" class="icon-pill" type="button" aria-pressed="true" title="効果音のオン・オフ">
+          <span class="sound-icon">🔊</span>
+          <span class="sound-label">音 ON</span>
+        </button>
+        <div class="rank-pill" id="header-rank" title="クイズに挑戦してランクを上げよう">
+          <span>🏅</span>
+          <span id="rank-text">みならい博士</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ナビゲーションタブ -->
+    <nav class="main-nav" role="tablist" aria-label="実験メニュー">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-tab="magnet">
+        <span class="tab-num">1</span>
+        <span class="tab-icon">🧲</span>
+        <span class="tab-text">
+          <strong>磁石のふしぎ</strong>
+          <small>N極・S極と磁力線</small>
+        </span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="current">
+        <span class="tab-num">2</span>
+        <span class="tab-icon">🧭</span>
+        <span class="tab-text">
+          <strong>電流がつくる磁界</strong>
+          <small>右ねじの法則・方位磁針</small>
+        </span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="electromagnet">
+        <span class="tab-num">3</span>
+        <span class="tab-icon">⚡</span>
+        <span class="tab-text">
+          <strong>電磁石のしくみ</strong>
+          <small>コイルとパワーアップ実験</small>
+        </span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="quiz">
+        <span class="tab-num">4</span>
+        <span class="tab-icon">🏆</span>
+        <span class="tab-text">
+          <strong>中学受験クイズ</strong>
+          <small>10問チャレンジ！</small>
+        </span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== TAB 1: 磁石の基本性質 ==================== -->
+    <section id="tab-magnet" class="lab-section active" role="tabpanel">
+      <div class="sub-mode-bar" role="tablist" aria-label="磁石の実験モード">
+        <button class="sub-pill active" data-mag-mode="field">🧲 実験A：2本の磁石と磁界</button>
+        <button class="sub-pill" data-mag-mode="materials">📎 実験B：つくもの・磁化（じか）</button>
+        <button class="sub-pill" data-mag-mode="break">✂️ 実験C：磁石を割るとどうなる？</button>
+      </div>
+
+      <!-- 実験A: 2本の磁石と磁界 -->
+      <div id="mag-mode-field" class="mag-panel active">
+        <div class="lab-grid">
+          <div class="stage-card">
+            <div class="stage-toolbar">
+              <div class="stage-hint">👆 磁石や方位磁針をドラッグして動かしてみよう！</div>
+              <div class="toolbar-chips">
+                <label class="toggle-chip">
+                  <input type="checkbox" id="mag-show-lines" checked />
+                  <span>✨ 磁力線（N→S）</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="mag-show-filings" />
+                  <span>⚫ 砂鉄（さてつ）</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="mag-show-grid-compass" />
+                  <span>🧭 たくさんの方位磁針</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="mag-show-forces" checked />
+                  <span>↔️ 力の矢印</span>
+                </label>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-magnet-field" width="840" height="500"></canvas>
+              <div class="live-status-badge" id="mag-force-badge">磁石を近づけてみよう！</div>
+            </div>
+          </div>
+
+          <aside class="control-card">
+            <h2 class="card-title">🎛️ 実験コントロール</h2>
+
+            <div class="control-group">
+              <label class="control-label">磁石の数</label>
+              <div class="btn-row">
+                <button class="seg-btn" id="mag-count-1" type="button">1本だけ</button>
+                <button class="seg-btn active" id="mag-count-2" type="button">2本で実験</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">磁石A（左）を回す・反転</label>
+              <div class="btn-row">
+                <button class="action-btn" id="mag-a-rot-l" type="button">↺ 45°</button>
+                <button class="action-btn" id="mag-a-flip" type="button">⇄ N・S反転</button>
+                <button class="action-btn" id="mag-a-rot-r" type="button">↻ 45°</button>
+              </div>
+            </div>
+
+            <div class="control-group" id="mag-b-controls">
+              <label class="control-label">磁石B（右）を回す・反転</label>
+              <div class="btn-row">
+                <button class="action-btn" id="mag-b-rot-l" type="button">↺ 45°</button>
+                <button class="action-btn" id="mag-b-flip" type="button">⇄ N・S反転</button>
+                <button class="action-btn" id="mag-b-rot-r" type="button">↻ 45°</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">すぐ試せる配置プリセット</label>
+              <div class="preset-grid">
+                <button class="preset-btn" data-mag-preset="attract" type="button">💞 引き合う (N-S)</button>
+                <button class="preset-btn" data-mag-preset="repel-nn" type="button">💥 反発する (N-N)</button>
+                <button class="preset-btn" data-mag-preset="parallel" type="button">🟰 ならべて置く</button>
+                <button class="preset-btn" data-mag-preset="reset" type="button">🔄 最初にもどす</button>
+              </div>
+            </div>
+
+            <div class="exam-point-box">
+              <h3>📝 中学受験のポイント！</h3>
+              <ul>
+                <li>同じ極どうし（<strong>NとN・SとS</strong>）は<strong>しりぞけ合う</strong>（反発）、ちがう極どうし（<strong>NとS</strong>）は<strong>引き合う</strong>。</li>
+                <li><ruby>磁力線<rt>じりょくせん</rt></ruby>の向きは、磁石の外側で必ず<strong>「N極 → S極」</strong>！</li>
+                <li><ruby>方位磁針<rt>ほういじしん</rt></ruby>の<strong>赤い針（N極）</strong>は、磁力線の向きと同じ方向を向くよ。</li>
+                <li>極に近いほど磁力線がこみ合っていて、<strong>磁力が強い</strong>んだ。</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 実験B: つくもの・つかないもの ＆ 磁化 -->
+      <div id="mag-mode-materials" class="mag-panel">
+        <div class="lab-grid">
+          <div class="stage-card">
+            <div class="stage-toolbar">
+              <div class="stage-hint">👆 下のアイテムを磁石に近づけてみよう！鉄くぎにクリップを近づけると…？</div>
+              <button class="action-btn small" id="mat-reset-btn" type="button">🔄 ならべ直す</button>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-magnet-materials" width="840" height="500"></canvas>
+              <div class="live-status-badge" id="mat-status-badge">アイテムをドラッグして磁石に近づけよう！</div>
+            </div>
+          </div>
+
+          <aside class="control-card">
+            <h2 class="card-title">📋 実験チェックリスト</h2>
+            <p class="small-desc">磁石にくっつくものと、くっつかないものを分類してみよう！</p>
+            <div class="material-checklist" id="material-checklist"></div>
+
+            <div class="exam-point-box">
+              <h3>📝 中学受験のひっかけ注意！</h3>
+              <ul>
+                <li>磁石につくのは主に<strong>鉄（てつ）</strong>！（※ニッケル・コバルトもつく）</li>
+                <li><strong>1円玉（アルミニウム）</strong>・<strong>10円玉（銅）</strong>・<strong>5円玉（黄銅）</strong>は金属だけど<strong>つかない</strong>！</li>
+                <li>鉄くぎを磁石につけると、鉄くぎ自体が磁石になって次のクリップを引きつけるよ（これを<strong><ruby>磁化<rt>じか</rt></ruby></strong>という）。</li>
+                <li>磁石の<strong>N極</strong>に鉄くぎをつけると、くっついた側が<strong>S極</strong>、先っぽが<strong>N極</strong>になるよ！</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 実験C: 磁石を割るとどうなる？ -->
+      <div id="mag-mode-break" class="mag-panel">
+        <div class="lab-grid">
+          <div class="stage-card">
+            <div class="stage-toolbar">
+              <div class="stage-hint">✂️ 磁石のまん中をクリック（またはボタン）でパキッと割ってみよう！</div>
+              <div class="btn-row">
+                <button class="action-btn primary" id="break-cut-btn" type="button">✂️ パキッと割る！</button>
+                <button class="action-btn" id="break-toggle-micro" type="button">🔬 中の小さな磁石を見る</button>
+                <button class="action-btn" id="break-reset-btn" type="button">🔄 1本にもどす</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-magnet-break" width="840" height="500"></canvas>
+              <div class="live-status-badge" id="break-status-badge">いまは1本の棒磁石（N極とS極が1ペア）</div>
+            </div>
+          </div>
+
+          <aside class="control-card">
+            <h2 class="card-title">🔍 なぜNだけ・Sだけにならないの？</h2>
+            <p class="small-desc">
+              「🔬 中の小さな磁石を見る」を押すと、棒磁石のひみつがわかるよ！
+            </p>
+            <div class="step-explanation" id="break-explanation">
+              <p>棒磁石の中には、目に見えないほど小さな磁石（<strong>分子磁石</strong>）が、ぜんぶ同じ向きにきれいに並んでいるんだ。</p>
+              <p>だから、どこでパキッと割っても、切り口にかならず新しい <strong>S極とN極</strong> があらわれるよ！</p>
+            </div>
+            <div class="exam-point-box">
+              <h3>📝 中学受験のポイント！</h3>
+              <ul>
+                <li>磁石を2つに割ると、それぞれが<strong>N極とS極の両方をもつ磁石</strong>になる（2本とも同じ向きにN・Sが並ぶ）。</li>
+                <li>割った断面どうしは、N極とS極が向かい合うので、近づけると<strong>元の通り引き合う</strong>よ！</li>
+                <li>N極だけ、S極だけの磁石を作ることは<strong>できない</strong>！</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 電流がつくる磁界 ==================== -->
+    <section id="tab-current" class="lab-section" role="tabpanel">
+      <div class="lab-grid">
+        <div class="stage-card">
+          <div class="stage-toolbar">
+            <div class="stage-hint">⚡ スイッチを入れて、方位磁針の赤い針（N極）がどちらに振れるか観察しよう！</div>
+            <div class="toolbar-chips">
+              <label class="toggle-chip">
+                <input type="checkbox" id="cur-show-vectors" checked />
+                <span>📐 力の矢印（地磁気＋電流）</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="cur-show-righthand" checked />
+                <span>👍 右ねじの法則ガイド</span>
+              </label>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas-current" width="840" height="520"></canvas>
+            <div class="live-status-badge" id="cur-status-badge">スイッチOFF：地球の磁力で北を向いているよ</div>
+          </div>
+        </div>
+
+        <aside class="control-card">
+          <h2 class="card-title">🎛️ 導線と方位磁針の設定</h2>
+
+          <div class="control-group">
+            <label class="control-label">電源スイッチ（電池の数・直列）</label>
+            <div class="btn-row">
+              <button class="seg-btn" data-cur-bat="0" type="button">OFF (0個)</button>
+              <button class="seg-btn active" data-cur-bat="1" type="button">🔋 1個</button>
+              <button class="seg-btn" data-cur-bat="2" type="button">🔋🔋 2個</button>
+              <button class="seg-btn" data-cur-bat="3" type="button">🔋🔋🔋 3個</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">電流の向き（＋極 → －極）</label>
+            <div class="btn-row">
+              <button class="seg-btn active" data-cur-dir="north" type="button">⬆️ 南 → 北へ</button>
+              <button class="seg-btn" data-cur-dir="south" type="button">⬇️ 北 → 南へ</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">方位磁針を置く場所</label>
+            <div class="btn-row">
+              <button class="seg-btn active" data-cur-pos="below" type="button">⬇️ 導線の下</button>
+              <button class="seg-btn" data-cur-pos="above" type="button">⬆️ 導線の上</button>
+            </div>
+          </div>
+
+          <div class="angle-readout-card">
+            <div class="readout-row">
+              <span>針（N極）の振れ：</span>
+              <strong id="cur-angle-text">西に 0°</strong>
+            </div>
+            <div class="readout-sub" id="cur-rule-explain">
+              右手の親指を「北」に向けると、導線の<strong>下側</strong>では4本の指が<strong>西（左）</strong>を向くよ！
+            </div>
+          </div>
+
+          <div class="exam-point-box">
+            <h3>📝 中学受験の超頻出ポイント！</h3>
+            <ul>
+              <li>導線に電流を流すと、導線のまわりに<strong>同心円状（ぐるぐる）の磁界</strong>ができる。</li>
+              <li><strong>右ねじの法則（右手の法則）</strong>：右手の<strong>親指</strong>を電流の向きに合わせると、<strong>4本の指</strong>の向きが磁界（N極が向く）の向き！</li>
+              <li>同じ電流でも、導線の<strong>「下」と「上」</strong>では磁界の向きが<strong>まったく逆</strong>になる！</li>
+              <li>電流を強くしても、地球の磁力（北向き）もはたらいているため、針の振れ角は<strong>90°まではいかない</strong>（90°に近づくだけ）！</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 電磁石の仕組み ==================== -->
+    <section id="tab-electromagnet" class="lab-section" role="tabpanel">
+      <div class="lab-grid">
+        <div class="stage-card">
+          <div class="stage-toolbar">
+            <div class="stage-hint">⚡ スイッチをON/OFFして、コイルの極とクリップのつき方を観察しよう！</div>
+            <div class="toolbar-chips">
+              <label class="toggle-chip">
+                <input type="checkbox" id="em-show-field" checked />
+                <span>✨ 磁力線を表示</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="em-show-hand" checked />
+                <span>👍 右手ルール表示</span>
+              </label>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas-electromagnet" width="840" height="520"></canvas>
+            <div class="live-status-badge" id="em-status-badge">スイッチON！クリップを引きつけているよ</div>
+          </div>
+
+          <!-- 実験きろくエリア -->
+          <div class="experiment-log-card">
+            <div class="log-header">
+              <h3>📊 実験きろく表（条件をかえて比べてみよう！）</h3>
+              <div class="btn-row">
+                <button class="action-btn primary small" id="em-record-btn" type="button">📌 この結果をきろく</button>
+                <button class="action-btn small" id="em-clear-log-btn" type="button">🗑️ クリア</button>
+              </div>
+            </div>
+            <div id="em-log-list" class="log-bars">
+              <div class="log-empty">条件を変えて「この結果をきろく」を押すと、クリップの数をグラフで比べられるよ！</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="control-card">
+          <h2 class="card-title">🎛️ 電磁石のカスタマイズ</h2>
+
+          <div class="control-group">
+            <label class="control-label">回路スイッチ</label>
+            <button id="em-power-btn" class="power-switch on" type="button">
+              <span class="power-dot"></span>
+              <span id="em-power-label">スイッチ ON（電流が流れている）</span>
+            </button>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">乾電池のつなぎ方と数</label>
+            <div class="preset-grid">
+              <button class="seg-btn active" data-em-bat="1" type="button">🔋 1個</button>
+              <button class="seg-btn" data-em-bat="2-series" type="button">🔋🔋 2個 直列</button>
+              <button class="seg-btn" data-em-bat="3-series" type="button">🔋🔋🔋 3個 直列</button>
+              <button class="seg-btn" data-em-bat="2-parallel" type="button">⏸️ 2個 並列</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">コイルの巻き数</label>
+            <div class="btn-row">
+              <button class="seg-btn" data-em-turns="50" type="button">50回</button>
+              <button class="seg-btn active" data-em-turns="100" type="button">100回</button>
+              <button class="seg-btn" data-em-turns="200" type="button">200回</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">コイルの中のしん（材質）</label>
+            <div class="preset-grid">
+              <button class="seg-btn active" data-em-core="iron" type="button">🔩 鉄しん</button>
+              <button class="seg-btn" data-em-core="air" type="button">💨 なし（空気）</button>
+              <button class="seg-btn" data-em-core="aluminum" type="button">🥫 アルミ棒</button>
+              <button class="seg-btn" data-em-core="copper" type="button">🥉 銅（どう）棒</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">極をひっくり返す実験</label>
+            <div class="btn-row">
+              <button class="action-btn" id="em-flip-battery" type="button">🔋 電池の向き反転</button>
+              <button class="action-btn" id="em-flip-winding" type="button">🌀 巻き方向を反転</button>
+            </div>
+          </div>
+
+          <div class="angle-readout-card">
+            <div class="readout-row">
+              <span>ついたクリップ：</span>
+              <strong id="em-clip-count">0 個</strong>
+            </div>
+            <div class="readout-row">
+              <span>電磁石の極：</span>
+              <strong id="em-poles-text">左がN極・右がS極</strong>
+            </div>
+            <div class="readout-sub" id="em-explain-text">
+              コイルの手前を電流が上向きに流れているよ。右手の4本の指を合わせると親指は左（N極）！
+            </div>
+          </div>
+
+          <div class="exam-point-box">
+            <h3>📝 中学受験のポイント！</h3>
+            <ul>
+              <li>電磁石を強くする3つの方法：①<strong>電流を大きくする（直列）</strong> ②<strong>巻き数を増やす</strong> ③<strong>鉄しんを入れる</strong>。</li>
+              <li><strong>ひっかけ注意！</strong> 乾電池を<strong>並列</strong>につないでも電流の大きさは1個分と同じなので、電磁石は<strong>強くならない</strong>（長持ちするだけ）！</li>
+              <li>アルミ棒や銅棒は磁石につかないので、入れても<strong>強くならない</strong>！</li>
+              <li><strong>電池の向き</strong>か<strong>コイルの巻き方</strong>のどちらか一方を逆にすると、N極とS極が入れかわるよ（両方同時に逆にすると元に戻る！）。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 中学受験クイズ ==================== -->
+    <section id="tab-quiz" class="lab-section" role="tabpanel">
+      <div class="quiz-container">
+        <div class="quiz-card">
+          <div class="quiz-top">
+            <div class="quiz-progress-wrap">
+              <span class="quiz-badge" id="quiz-category">磁石の性質</span>
+              <span class="quiz-counter" id="quiz-counter">第 1 問 / 全 10 問</span>
+            </div>
+            <div class="quiz-score-pill">せいかい：<strong id="quiz-score">0</strong> 問</div>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="quiz-progress-bar" style="width: 10%"></div>
+          </div>
+
+          <div class="quiz-body" id="quiz-body">
+            <div class="quiz-visual-wrap">
+              <canvas id="canvas-quiz" width="560" height="230"></canvas>
+            </div>
+            <h2 class="quiz-question" id="quiz-question">問題文を読み込み中...</h2>
+            <div class="quiz-choices" id="quiz-choices"></div>
+            <div class="quiz-feedback hidden" id="quiz-feedback">
+              <div class="feedback-header" id="feedback-header"></div>
+              <p class="feedback-text" id="feedback-text"></p>
+              <button class="action-btn primary" id="quiz-next-btn" type="button">つぎの問題へ ➡️</button>
+            </div>
+          </div>
+
+          <div class="quiz-result hidden" id="quiz-result">
+            <div class="result-medal" id="result-medal">🏆</div>
+            <h2 id="result-title">結果発表！</h2>
+            <p class="result-score-big" id="result-score-big">10問中 10問せいかい！</p>
+            <p class="result-comment" id="result-comment"></p>
+            <div class="btn-row center">
+              <button class="action-btn primary" id="quiz-retry-btn" type="button">🔄 もういちど挑戦する</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>電気と磁力 わくわく実験ラボ｜中学受験 5年理科対応（磁石の性質・右ねじの法則・電磁石）</p>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/magnet-lab.js"></script>
+  <script src="js/current-lab.js"></script>
+  <script src="js/electromagnet-lab.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
