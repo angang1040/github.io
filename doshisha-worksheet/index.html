@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="進路ワークシート" />
+  <meta name="theme-color" content="#5b21b6" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235b21b6'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>志</text></svg>" />
+  <title>わたしの「好き」から見つける進路ワークシート｜同志社中学1年生向け</title>
+  <style>
+    :root {
+      --bg: #f8f7fb;
+      --card: #ffffff;
+      --fg: #1f1b2e;
+      --muted: #5c5570;
+      --border: #e3deee;
+      --border-soft: #ede9f5;
+      --primary: #5b21b6;
+      --primary-fg: #ffffff;
+      --primary-soft: #f3e8ff;
+      --primary-border: #d8b4fe;
+      --accent2: #0f766e;
+      --accent2-soft: #ccfbf1;
+      --accent2-border: #99f6e4;
+      --accent3: #c2410c;
+      --accent3-soft: #ffedd5;
+      --accent3-border: #fed7aa;
+      --secondary: #f1eef8;
+      --secondary-fg: #3b2f5c;
+      --shadow: 0 1px 3px rgba(31, 27, 46, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #13111c;
+        --card: #1d1a29;
+        --fg: #f3f1f9;
+        --muted: #b0a8c6;
+        --border: #322c46;
+        --border-soft: #29243b;
+        --primary: #8b5cf6;
+        --primary-fg: #ffffff;
+        --primary-soft: rgba(139, 92, 246, 0.18);
+        --primary-border: rgba(167, 139, 250, 0.4);
+        --accent2: #2dd4bf;
+        --accent2-soft: rgba(45, 212, 191, 0.15);
+        --accent2-border: rgba(45, 212, 191, 0.35);
+        --accent3: #fb923c;
+        --accent3-soft: rgba(251, 146, 60, 0.16);
+        --accent3-border: rgba(251, 146, 60, 0.38);
+        --secondary: #28233a;
+        --secondary-fg: #e2dcf5;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      font-size: 14px;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 12px 32px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 22px 20px 40px; }
+    }
+
+    .stack-md > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 10px; }
+    .stack-xs > * + * { margin-top: 6px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 640px) {
+      .card { padding: 20px; }
+    }
+
+    .subcard {
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .header-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    h1 { font-size: 19px; line-height: 1.3; margin: 4px 0 6px; font-weight: 800; }
+    h2 { font-size: 16px; line-height: 1.35; margin: 0 0 4px; font-weight: 700; }
+    h3 { font-size: 15px; line-height: 1.35; margin: 4px 0 0; font-weight: 700; }
+    h4 { font-size: 14px; line-height: 1.35; margin: 2px 0; font-weight: 700; }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .font-bold { font-weight: 700; }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--fg);
+    }
+    .badge-2 {
+      border-color: var(--accent2-border);
+      background: var(--accent2-soft);
+    }
+    .badge-3 {
+      border-color: var(--accent3-border);
+      background: var(--accent3-soft);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      min-height: 38px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      transition: opacity 0.15s, background-color 0.15s, border-color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active { opacity: 0.78; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      border-color: var(--border);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+    }
+    .btn-sm {
+      font-size: 12px;
+      padding: 5px 10px;
+      min-height: 32px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .chip {
+      border-radius: 999px;
+      font-size: 12.5px;
+      padding: 7px 13px;
+      min-height: 36px;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+    .chip-active, .tab-active {
+      background: var(--primary) !important;
+      color: var(--primary-fg) !important;
+      border-color: var(--primary) !important;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12.5px;
+    }
+
+    input[type="text"], input[type="date"], textarea {
+      font-family: inherit;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    @media (min-width: 640px) {
+      input[type="text"], input[type="date"], textarea { font-size: 14px; }
+    }
+    input:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .inline-input {
+      width: auto !important;
+      min-width: 110px;
+      padding: 5px 8px !important;
+    }
+
+    /* Sticky scrollable tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 6px 0;
+      margin: 0 -12px;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 860px) {
+      .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .style-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      font-weight: 400;
+      background: var(--card);
+    }
+
+    .path-card {
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .path-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+    .bar-fill-1 { height: 100%; background: var(--primary); border-radius: 999px; }
+    .bar-fill-2 { height: 100%; background: var(--accent2); border-radius: 999px; }
+    .bar-fill-3 { height: 100%; background: var(--accent3); border-radius: 999px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: var(--fg);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 4px 20px;
+    }
+
+    /* ==================== PRINT STYLES (A4) ==================== */
+    #print-sheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.45 !important;
+      }
+      #app-shell, .toast { display: none !important; }
+      #print-sheet {
+        display: block !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .print-page-break { page-break-before: always; break-before: page; }
+      .print-avoid-break { page-break-inside: avoid; break-inside: avoid; }
+      .print-box {
+        border: 1px solid #9ca3af;
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .print-line {
+        border-bottom: 1px dotted #9ca3af;
+        height: 22px;
+        margin-top: 2px;
+      }
+      .print-tag {
+        display: inline-block;
+        border: 1px solid #6b7280;
+        border-radius: 4px;
+        padding: 1px 6px;
+        margin: 2px 3px 2px 0;
+        font-size: 8.5pt;
+      }
+      .print-tag-checked {
+        background: #1f2937 !important;
+        color: #ffffff !important;
+        border-color: #1f2937 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-header-bar {
+        border-bottom: 2px solid #4c1d95;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .print-section-title {
+        font-size: 11.5pt;
+        font-weight: 700;
+        color: #4c1d95;
+        border-left: 4px solid #4c1d95;
+        padding-left: 7px;
+        margin: 10px 0 6px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.5pt;
+      }
+      table.print-table th, table.print-table td {
+        border: 1px solid #9ca3af;
+        padding: 4px 6px;
+        text-align: left;
+        vertical-align: top;
+      }
+      table.print-table th {
+        background: #f3f4f6 !important;
+        font-weight: 700;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="container stack-md">
+
+    <!-- Header -->
+    <header class="card">
+      <div class="header-top">
+        <div class="stack-xs">
+          <div class="btn-row">
+            <span class="badge">同志社中学校 1年生向け</span>
+            <span class="text-xs muted">学内進学 × 学外チャレンジ両対応</span>
+          </div>
+          <h1>わたしの「好き」から見つける進路ワークシート</h1>
+          <p class="text-sm muted">
+            中1の今は「まだ決まっていなくて大丈夫！」。ふだんの好き・気になることから、同志社大学14学部・同志社女子大学・学外の進路まで、可能性の地図を広げてみよう。
+          </p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="copySummaryForLine()">LINE等で共有コピー</button>
+          <button type="button" class="btn-secondary" onclick="printWorksheet('filled')">印刷 / PDF</button>
+          <button type="button" class="btn-secondary" onclick="printWorksheet('blank')">白紙印刷</button>
+          <button type="button" class="btn-ghost" onclick="resetAll()">リセット</button>
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <div class="btn-row muted">
+          <span>選んだ興味：<strong id="stat-interests" style="color:var(--fg);">0</strong> 個</span>
+          <span>★気になる：<strong id="stat-saved" style="color:var(--fg);">0</strong> / 3</span>
+          <span id="save-indicator">この端末に自動保存</span>
+        </div>
+        <div class="btn-row">
+          <label class="muted" style="display:flex;align-items:center;gap:6px;">
+            なまえ
+            <input id="student-name" type="text" placeholder="〇〇" class="inline-input" oninput="handleFieldChange()" />
+          </label>
+          <label class="muted" style="display:flex;align-items:center;gap:6px;">
+            日付
+            <input id="sheet-date" type="date" class="inline-input" oninput="handleFieldChange()" />
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs-wrap">
+      <nav class="tabs" aria-label="ワークシートのステップ">
+        <button type="button" data-tab="step1" onclick="switchTab('step1')" class="tab-btn">① 好き・気になる</button>
+        <button type="button" data-tab="step2" onclick="switchTab('step2')" class="tab-btn">② 興味から進路ナビ</button>
+        <button type="button" data-tab="step3" onclick="switchTab('step3')" class="tab-btn">③ 進路くらべ</button>
+        <button type="button" data-tab="step4" onclick="switchTab('step4')" class="tab-btn">④ 6年プラン＆対話</button>
+        <button type="button" data-tab="catalog" onclick="switchTab('catalog')" class="tab-btn">⑤ 全学部・学外ずかん</button>
+      </nav>
+    </div>
+
+    <!-- ==================== STEP 1 ==================== -->
+    <section id="panel-step1" class="tab-panel stack-md">
+      <div class="card stack-md">
+        <div>
+          <h2>STEP 1：わたしの「好き・気になる」マップ</h2>
+          <p class="text-sm muted">
+            「将来の夢」をいきなり書かなくてOK！ふだん楽しいこと、ちょっと気になることを思いつくまま書き出してみよう。ヒントボタンをタップして書き足せます。
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="subcard stack-xs">
+            <label for="q-likes" class="font-bold">1. 時間を忘れてしまう「好き」なこと</label>
+            <p class="text-xs muted">趣味、部活、よく見る動画・本・マンガ、休日の過ごし方など</p>
+            <div class="btn-row">
+              <button type="button" class="btn-sm" onclick="appendHint('q-likes', '読書・物語を考える')">+ 読書・物語</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-likes', '絵・デザイン・音楽')">+ 絵・音楽</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-likes', '動画・SNS・推しの研究')">+ 動画・SNS</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-likes', 'スポーツ・ダンス')">+ スポーツ</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-likes', '動物・お菓子づくり')">+ 動物・料理</button>
+            </div>
+            <textarea id="q-likes" rows="3" placeholder="例：ミステリー小説を読むこと、部活の練習、動画編集、カフェ調べ…" oninput="handleFieldChange()"></textarea>
+          </div>
+
+          <div class="subcard stack-xs">
+            <label for="q-school" class="font-bold">2. 授業や学校生活で「おもしろい！」と思うこと</label>
+            <p class="text-xs muted">好きな教科、実験・発表、学園祭、同中学びプロジェクトなど</p>
+            <div class="btn-row">
+              <button type="button" class="btn-sm" onclick="appendHint('q-school', '英語で発表・話すのが楽しい')">+ 英語・発表</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-school', '理科の実験や観察が好き')">+ 理科実験</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-school', '歴史や社会のしくみが面白い')">+ 歴史・社会</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-school', '数学のパズルみたいに解ける瞬間')">+ 数学</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-school', '学園祭の企画・準備が好き')">+ 学園祭企画</button>
+            </div>
+            <textarea id="q-school" rows="3" placeholder="例：英語のペアワーク、理科の顕微鏡観察、歴史の人物調べ…" oninput="handleFieldChange()"></textarea>
+          </div>
+
+          <div class="subcard stack-xs">
+            <label for="q-curious" class="font-bold">3. 気になる「世の中のこと・人のこと」</label>
+            <p class="text-xs muted">ニュースで気になったこと、「なんでこうなってるの？」</p>
+            <div class="btn-row">
+              <button type="button" class="btn-sm" onclick="appendHint('q-curious', '地球温暖化やごみ問題')">+ 環境・SDGs</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-curious', 'AIがこれからの仕事をどう変えるか')">+ AIと未来</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-curious', '困っている人や子どもを助けるしくみ')">+ 人を支える</button>
+              <button type="button" class="btn-sm" onclick="appendHint('q-curious', '人気の商品や流行が生まれる理由')">+ 流行のヒミツ</button>
+            </div>
+            <textarea id="q-curious" rows="3" placeholder="例：SNSでバズるしくみ、絶滅しそうな動物を守りたい…" oninput="handleFieldChange()"></textarea>
+          </div>
+
+          <div class="subcard stack-xs">
+            <div class="font-bold">4. やっていてワクワクする動き方（いくつでもOK）</div>
+            <p class="text-xs muted">「何をするか」だけでなく「どう関わるか」も大切なヒント！</p>
+            <div id="style-options" class="stack-xs"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn-primary" onclick="switchTab('step2')">つぎへ：興味から進路ナビを見る →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2 ==================== -->
+    <section id="panel-step2" class="tab-panel hidden stack-md">
+      <div class="card stack-md">
+        <div class="section-head">
+          <div>
+            <h2>STEP 2：気になるキーワードを選んでみよう</h2>
+            <p class="text-sm muted">
+              3〜8個くらいタップすると、あなたに合いそうな<strong>同志社大学・同志社女子大学・学外の進路</strong>が自動で表示されます。
+            </p>
+          </div>
+          <button type="button" class="btn-sm" onclick="clearInterests()">選択をクリア</button>
+        </div>
+
+        <div id="interest-groups" class="stack-md"></div>
+      </div>
+
+      <div id="match-empty" class="card" style="text-align:center;padding:28px 16px;">
+        <p class="font-bold">上のキーワードから、少しでも気になるものをタップしてみよう！</p>
+        <p class="text-xs muted" style="margin-top:6px;">
+          「文系」「理系」を気にせず、好きなものを混ぜて選ぶのがおすすめ。同志社には文理融合の学部もあれば、あえて学外にチャレンジする道もあります。
+        </p>
+      </div>
+
+      <div id="match-results" class="hidden stack-md">
+        <div class="card stack-sm">
+          <div class="section-head">
+            <div>
+              <span class="badge">学内進路①</span>
+              <h3>同志社大学（14学部）で合いそうな学部</h3>
+            </div>
+            <span class="text-xs muted">同志社高校からの内部推薦で目指せるメインの選択肢</span>
+          </div>
+          <div id="results-doshisha" class="grid-2"></div>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="section-head">
+            <div>
+              <span class="badge badge-2">学内進路②</span>
+              <h3>同志社女子大学（6学部）で合いそうな学部</h3>
+            </div>
+            <span class="text-xs muted">薬学・看護・音楽・食物栄養・こども教育など同志社大にない専門分野も！</span>
+          </div>
+          <div id="results-dwc" class="grid-2"></div>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="section-head">
+            <div>
+              <span class="badge badge-3">学外での進路</span>
+              <h3>同志社の外に広がる進路（他大学・海外大・専門分野）</h3>
+            </div>
+            <span class="text-xs muted">同志社高から毎年60〜80名ほどが他大学へ進学。早めの情報収集がカギ！</span>
+          </div>
+          <div id="results-external" class="grid-2"></div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn-primary" onclick="switchTab('step3')">つぎへ：★気になった進路をくらべる →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3 ==================== -->
+    <section id="panel-step3" class="tab-panel hidden stack-md">
+      <div class="card stack-md">
+        <div class="section-head">
+          <div>
+            <h2>STEP 3：気になった進路を3つまでくらべてみよう</h2>
+            <p class="text-sm muted">
+              ステップ②や⑤で「☆ 気になる」を押した進路が自動で入ります。手入力で自由に書き換えてもOK！
+            </p>
+          </div>
+          <button type="button" class="btn-sm" onclick="switchTab('catalog')">ずかんから選ぶ →</button>
+        </div>
+
+        <div id="compare-cards" class="grid-3"></div>
+
+        <div class="subcard stack-xs">
+          <div class="font-bold text-sm">いまの素直な気持ちに近いのはどれ？（あとで変わってOK！）</div>
+          <div id="feeling-options" class="grid-2"></div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn-primary" onclick="switchTab('step4')">つぎへ：6年プラン＆対話メモ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4 ==================== -->
+    <section id="panel-step4" class="tab-panel hidden stack-md">
+      <div class="card stack-sm">
+        <div>
+          <h2>同志社中高 6年間の進路ロードマップ</h2>
+          <p class="text-sm muted">高校受験がない同志社中学校ならではの「ゆとりと自由」を活かして、少しずつ自分の軸を見つけていけます。</p>
+        </div>
+        <div class="grid-4">
+          <div class="subcard stack-xs" style="border-color:var(--primary);">
+            <span class="badge">中1〜中2（いま！）</span>
+            <div class="font-bold">「好き」のタネを集める</div>
+            <ul class="text-xs muted" style="margin:0;padding-left:18px;">
+              <li>部活・学園祭・読書をとことん楽しむ</li>
+              <li>「同中学びプロジェクト」でいろんな分野を体験</li>
+              <li>英語・基礎学力の土台をコツコツつくる</li>
+            </ul>
+          </div>
+          <div class="subcard stack-xs">
+            <span class="badge" style="background:transparent;border-color:var(--border);">中3〜高1</span>
+            <div class="font-bold">視野を広げる</div>
+            <ul class="text-xs muted" style="margin:0;padding-left:18px;">
+              <li>海外研修・イングリッシュキャンプ等に挑戦</li>
+              <li>高1は文理分けなしで幅広く学ぶ</li>
+              <li>今出川・京田辺や他大学のオープンキャンパスへ</li>
+            </ul>
+          </div>
+          <div class="subcard stack-xs">
+            <span class="badge" style="background:transparent;border-color:var(--border);">高2</span>
+            <div class="font-bold">興味を深く選ぶ</div>
+            <ul class="text-xs muted" style="margin:0;padding-left:18px;">
+              <li>高校の「自由選択科目（週6時間）」を自分で設計</li>
+              <li>パワーアップセミナー・大学学部説明会に参加</li>
+              <li><strong>学外受験（医歯薬・国公立・美大・海外大）</strong>なら必要科目や英語資格をここで確認</li>
+            </ul>
+          </div>
+          <div class="subcard stack-xs">
+            <span class="badge" style="background:transparent;border-color:var(--border);">高3</span>
+            <div class="font-bold">進路を形にする</div>
+            <ul class="text-xs muted" style="margin:0;padding-left:18px;">
+              <li>自由選択14時間＋探究講座で専門性を磨く</li>
+              <li>大学連携（DDASH・簿記講座等）も活用</li>
+              <li>同志社大・同女大への推薦、または外部受験へ！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-md">
+        <div>
+          <h2>STEP 4：中1のうちにやってみたい「ちいさな一歩」</h2>
+          <p class="text-sm muted">大きな目標じゃなくて大丈夫。「今学期〜来年にちょっと試してみたいこと」を3つ決めてみよう！</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-sm" onclick="fillActionHint('今出川・京田辺キャンパスのオープンキャンパスや学園祭に行ってみる')">+ 大学キャンパスをのぞく</button>
+          <button type="button" class="btn-sm" onclick="fillActionHint('同中学びプロジェクトで、ふだん選ばない分野の講座に1つ参加してみる')">+ 同中学びプロジェクトに参加</button>
+          <button type="button" class="btn-sm" onclick="fillActionHint('気になった分野の本や解説動画を2つ以上見てみる')">+ 気になる分野の本を読む</button>
+          <button type="button" class="btn-sm" onclick="fillActionHint('身近な大人に「今の仕事を選んだ理由」を聞いてみる')">+ 大人に仕事の話を聞く</button>
+          <button type="button" class="btn-sm" onclick="fillActionHint('英語の検定や海外研修・イングリッシュキャンプを調べてみる')">+ 英語・留学を調べる</button>
+        </div>
+
+        <div class="stack-xs">
+          <div class="action-row">
+            <span class="badge" style="flex-shrink:0;">一歩 1</span>
+            <input id="action-1" type="text" placeholder="例：気になった学部の公式サイトを1つ見てみる" oninput="handleFieldChange()" />
+          </div>
+          <div class="action-row">
+            <span class="badge" style="flex-shrink:0;">一歩 2</span>
+            <input id="action-2" type="text" placeholder="例：同中学びプロジェクトで面白そうな講座に申し込む" oninput="handleFieldChange()" />
+          </div>
+          <div class="action-row">
+            <span class="badge" style="flex-shrink:0;">一歩 3</span>
+            <input id="action-3" type="text" placeholder="例：好きなテーマの本を冬休みに2冊読む" oninput="handleFieldChange()" />
+          </div>
+        </div>
+
+        <div class="subcard stack-xs">
+          <label for="parent-memo" class="font-bold">おうちの人と話したこと・応援メッセージ欄</label>
+          <p class="text-xs muted">保護者の方の声かけヒント：「どんなところが面白そうと思った？」「これって〇〇な強みがあるね！」と“正解を決めずに広げる質問”がおすすめです。</p>
+          <textarea id="parent-memo" rows="3" placeholder="ワークシートをいっしょに見ながら話したことや、おうちの人からのひとことを書こう" oninput="handleFieldChange()"></textarea>
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between;">
+          <span class="text-xs muted">Safariの「共有 → ホーム画面に追加」でアプリのように使えます</span>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="copySummaryForLine()">まとめをコピーして親に送る</button>
+            <button type="button" class="btn-secondary" onclick="printWorksheet('filled')">印刷 / PDF保存</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CATALOG ==================== -->
+    <section id="panel-catalog" class="tab-panel hidden stack-md">
+      <div class="card stack-md">
+        <div>
+          <h2>同志社大学14学部・同志社女子大学6学部・学外進路ずかん</h2>
+          <p class="text-sm muted">全28の進路候補を検索・絞り込みできます。気になるものは「☆ 気になる」を押してステップ③で比べよう。</p>
+        </div>
+
+        <div class="stack-xs">
+          <input id="catalog-search" type="text" placeholder="キーワード検索（例：心理、AI、音楽、薬、海外、建築…）" oninput="renderCatalog()" />
+          <div class="tabs">
+            <button type="button" data-filter="all" onclick="setCatalogFilter('all')" class="cat-filter-btn btn-sm">すべて (28)</button>
+            <button type="button" data-filter="imadegawa" onclick="setCatalogFilter('imadegawa')" class="cat-filter-btn btn-sm">同志社・今出川 (8)</button>
+            <button type="button" data-filter="kyotanabe" onclick="setCatalogFilter('kyotanabe')" class="cat-filter-btn btn-sm">同志社・京田辺 (6)</button>
+            <button type="button" data-filter="dwc" onclick="setCatalogFilter('dwc')" class="cat-filter-btn btn-sm">同志社女子大 (6)</button>
+            <button type="button" data-filter="external" onclick="setCatalogFilter('external')" class="cat-filter-btn btn-sm">学外の進路 (8)</button>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      入力した内容はすべてお使いのスマホ（ブラウザ）内だけに保存され、外部サーバーには送信されません。
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="print-sheet"></div>
+
+  <script>
+    const WORK_STYLES = [
+      { id: 'create', label: 'つくる・表現する', desc: '絵、文章、音楽、動画、デザイン、プログラミングなど' },
+      { id: 'investigate', label: 'しらべる・解き明かす', desc: '実験、読書、データ分析、歴史や「なぜ？」の探求' },
+      { id: 'communicate', label: '話す・伝える・つなぐ', desc: '発表、英語、SNS、企画、人と人を結びつける' },
+      { id: 'support', label: '支える・寄り添う', desc: '相談にのる、医療・福祉、教える、動物や自然を守る' },
+      { id: 'move', label: '動かす・挑戦する', desc: 'スポーツ、イベント運営、ビジネス、海外へ飛び出す' }
+    ];
+
+    const FEELING_OPTIONS = [
+      'まだワクワク探索中！いろんな世界を見てみたい',
+      'まずは同志社大学・同志社女子大学の中から探したい',
+      '同志社にない分野や学外チャレンジにも興味がある',
+      '学内と学外、両方をくらべながらゆっくり決めたい'
+    ];
+
+    const INTEREST_GROUPS = [
+      {
+        title: 'ことば・アート・文化',
+        items: [
+          { id: 'books', label: '小説・読書・書くこと' },
+          { id: 'art_music', label: '美術・音楽・デザイン' },
+          { id: 'history_phil', label: '歴史・宗教・哲学' },
+          { id: 'media_sns', label: '映画・アニメ・SNS・メディア' }
+        ]
+      },
+      {
+        title: '世界・語学・異文化',
+        items: [
+          { id: 'languages', label: '英語・外国語を話す' },
+          { id: 'abroad', label: '海外の文化・留学・旅行' },
+          { id: 'global_issues', label: '国際協力・平和・SDGs' }
+        ]
+      },
+      {
+        title: '人・こころ・くらし',
+        items: [
+          { id: 'psychology', label: '人の気持ち・心理学' },
+          { id: 'kids_edu', label: '子ども・教えること' },
+          { id: 'welfare', label: '福祉・だれかを支える' },
+          { id: 'food_life', label: '食・栄養・ファッション・暮らし' }
+        ]
+      },
+      {
+        title: '社会・ルール・ビジネス',
+        items: [
+          { id: 'business', label: '商品企画・お店・マーケティング' },
+          { id: 'economy', label: 'お金・経済・ニュース' },
+          { id: 'law_politics', label: '法律・ルール・政治' },
+          { id: 'town_policy', label: 'まちづくり・地域活性化' }
+        ]
+      },
+      {
+        title: '科学・IT・データ',
+        items: [
+          { id: 'it_ai', label: 'AI・プログラミング・ロボット' },
+          { id: 'math_data', label: '数学・データで謎解き' },
+          { id: 'chem_env', label: '化学・環境・エネルギー' },
+          { id: 'physics_space', label: '宇宙・物理・ものづくり' }
+        ]
+      },
+      {
+        title: 'いのち・からだ・自然・空間',
+        items: [
+          { id: 'med_research', label: '医療のしくみ・創薬・脳科学' },
+          { id: 'med_license', label: '医師・看護師・薬剤師など資格' },
+          { id: 'sports_health', label: 'スポーツ・トレーニング・健康' },
+          { id: 'nature_animals', label: '動物・植物・農業・自然' },
+          { id: 'architecture', label: '建築・インテリア・空間づくり' }
+        ]
+      }
+    ];
+
+    const ALL_PATHS = [
+      // 同志社大学 今出川校地 (8)
+      { id: 'du-theology', group: 'doshisha', campus: '今出川校地', filterKey: 'imadegawa', name: '同志社大学 神学部', sub: '神学科', summary: 'キリスト教だけでなくユダヤ教・イスラームなど世界の宗教や思想・倫理を広く学び、「人間とは何か・平和とは何か」を深く探求する。', careers: '一般企業、国際機関、教育、メディア、宗教・福祉関係など', tags: ['history_phil', 'global_issues', 'books', 'abroad', 'welfare'], styles: ['investigate', 'support'] },
+      { id: 'du-letters', group: 'doshisha', campus: '今出川校地', filterKey: 'imadegawa', name: '同志社大学 文学部', sub: '英文・哲・美学芸術・文化史・国文の5学科', summary: '物語・ことば・アート・音楽・歴史・哲学など、人間がつくり出してきた文化と表現の魅力をじっくり味わって研究する。', careers: '出版・編集、広告・メディア、学芸員、教員、一般企業、企画職など', tags: ['books', 'art_music', 'history_phil', 'languages', 'media_sns'], styles: ['investigate', 'create'] },
+      { id: 'du-social', group: 'doshisha', campus: '今出川校地', filterKey: 'imadegawa', name: '同志社大学 社会学部', sub: '社会・社会福祉・メディア・産業関係・教育文化の5学科', summary: 'SNSやテレビ、家族、働き方、教育、福祉など「人と社会のつながり」をテーマに、みんなが暮らしやすい社会を考える。', careers: 'テレビ・新聞・Webメディア、広告、人材・一般企業、社会福祉士、教員など', tags: ['media_sns', 'welfare', 'kids_edu', 'psychology', 'town_policy'], styles: ['communicate', 'support', 'investigate'] },
+      { id: 'du-law', group: 'doshisha', campus: '今出川校地', filterKey: 'imadegawa', name: '同志社大学 法学部', sub: '法律学科・政治学科', summary: '社会のルールである「法律」や、国・世界の動きを決める「政治」を学び、トラブルを筋道立てて解決する論理力を鍛える。', careers: '弁護士・裁判官・検察官、公務員、金融・商社・メーカーの法務・企画など', tags: ['law_politics', 'global_issues', 'economy', 'town_policy'], styles: ['investigate', 'communicate'] },
+      { id: 'du-economics', group: 'doshisha', campus: '今出川校地', filterKey: 'imadegawa', name: '同志社大学 経済学部', sub: '経済学科', summary: '「なぜ物の値段が変わる？」「世界のお金はどう動く？」を理論とデータで分析。環境問題や格差など社会課題にも経済の視点で挑む。', careers: '銀行・証券・保険、コンサルティング、メーカー、公務員など', tags: ['economy', 'math_data', 'business', 'global_issues', 'town_policy'], styles: ['investigate', 'move'] },
+      { id: 'du-commerce', group: 'doshisha', campus: '今出川校地', filterKey: 'imadegawa', name: '同志社大学 商学部', sub: '商学科（流通・経営・金融・貿易など）', summary: 'ヒット商品のヒミツ、マーケティング、会社の経営、会計・貿易など、身近な「ビジネスとお店づくり」を実践的に学ぶ。高3で簿記講座も体験可能！', careers: '商品企画・マーケティング、商社、金融、公認会計士・税理士、起業など', tags: ['business', 'economy', 'media_sns', 'abroad'], styles: ['move', 'communicate', 'create'] },
+      { id: 'du-policy', group: 'doshisha', campus: '今出川校地', filterKey: 'imadegawa', name: '同志社大学 政策学部', sub: '政策学科', summary: '環境・地域活性化・国際協力・企業課題などを、政治・法律・経済・組織など多角的な視点からとらえ、「解決するアイデア（政策）」を立案する。', careers: '公務員、NGO・国際協力、まちづくり・コンサル、民間企業の企画職など', tags: ['town_policy', 'global_issues', 'law_politics', 'economy', 'chem_env'], styles: ['move', 'communicate', 'support'] },
+      { id: 'du-grc', group: 'doshisha', campus: '今出川校地', filterKey: 'imadegawa', name: '同志社大学 グローバル地域文化学部', sub: 'ヨーロッパ・アジア太平洋・アメリカコース', summary: '語学力に加えて、世界の特定地域の歴史・文化・政治・社会をまるごと学ぶ。「世界を深く知る教養人」を目指す学際的な学部。', careers: 'グローバル企業、航空・観光、外交・国際協力、メディア、貿易など', tags: ['abroad', 'languages', 'history_phil', 'global_issues'], styles: ['communicate', 'investigate', 'move'] },
+      // 同志社大学 京田辺校地 (6)
+      { id: 'du-culture-info', group: 'doshisha', campus: '京田辺校地', filterKey: 'kyotanabe', name: '同志社大学 文化情報学部', sub: '文化情報学科（文理融合・データサイエンス）', summary: '音楽・文学・ファッション・SNS・人の行動などの「文化」を、データサイエンスやAI・統計の力で解き明かすユニークな文理融合学部！', careers: 'IT・データサイエンティスト、マーケティング分析、広告、ゲーム・エンタメなど', tags: ['math_data', 'it_ai', 'media_sns', 'art_music', 'books', 'psychology'], styles: ['investigate', 'create'] },
+      { id: 'du-science-eng', group: 'doshisha', campus: '京田辺校地', filterKey: 'kyotanabe', name: '同志社大学 理工学部', sub: '情報・電気・機械・化学・環境・数理など10学科', summary: 'AI・プログラミング・ロボット・新素材・環境エネルギー・宇宙・数学まで幅広い最先端テクノロジーを研究し、未来の社会をつくる。', careers: 'ITエンジニア、メーカー研究開発、ロボット・宇宙・環境関連、システム開発など', tags: ['it_ai', 'physics_space', 'chem_env', 'math_data', 'architecture'], styles: ['create', 'investigate'] },
+      { id: 'du-life-med', group: 'doshisha', campus: '京田辺校地', filterKey: 'kyotanabe', name: '同志社大学 生命医科学部', sub: '医工学科・医情報学科・医生命システム学科', summary: '医学×工学×生命科学の融合！病気のメカニズム、再生医療、創薬、医療ロボット、脳科学などを研究。（※医師免許ではなく研究者・技術者を育成）', careers: '製薬会社・医療機器メーカーの研究開発、バイオ・化粧品研究、大学院進学など', tags: ['med_research', 'chem_env', 'it_ai', 'nature_animals'], styles: ['investigate', 'support', 'create'] },
+      { id: 'du-sports', group: 'doshisha', campus: '京田辺校地', filterKey: 'kyotanabe', name: '同志社大学 スポーツ健康科学部', sub: 'スポーツ健康科学科', summary: 'からだのしくみ・トレーニング科学・スポーツ栄養・メンタル・スポーツビジネスまで、「スポーツと健康」を科学的に究める。', careers: 'スポーツメーカー・チーム運営、トレーナー、保健体育教員、健康・食品企業など', tags: ['sports_health', 'food_life', 'psychology', 'kids_edu', 'business'], styles: ['move', 'support', 'investigate'] },
+      { id: 'du-psychology', group: 'doshisha', campus: '京田辺校地', filterKey: 'kyotanabe', name: '同志社大学 心理学部', sub: '心理学科', summary: '人の心・感情・行動・脳のはたらきを実験やデータで科学的に学び、カウンセリングなど臨床応用までバランスよく身につける。', careers: '公認心理師・臨床心理士（大学院進学）、人事・商品開発、教育・福祉関係など', tags: ['psychology', 'welfare', 'med_research', 'kids_edu', 'media_sns'], styles: ['support', 'investigate'] },
+      { id: 'du-gc', group: 'doshisha', campus: '京田辺校地', filterKey: 'kyotanabe', name: '同志社大学 グローバル・コミュニケーション学部', sub: '英語コース・中国語コース・日本語コース', summary: '1年間の留学プログラムなど実践重視で高い語学運用力と異文化コミュニケーション力を鍛え、世界と日本をつなぐ発信力を磨く。', careers: '外資系・グローバル企業、航空・ホテル、通訳・翻訳、日本語教師、国際機関など', tags: ['languages', 'abroad', 'media_sns', 'global_issues', 'business'], styles: ['communicate', 'move'] },
+      // 同志社女子大学 (6)
+      { id: 'dwc-pharmacy', group: 'dwc', campus: '京田辺校地（同女）', filterKey: 'dwc', name: '同志社女子大学 薬学部', sub: '医療薬学科（6年制・薬剤師養成）', summary: '同志社大学にはない「薬剤師」国家資格を目指せる学部！薬の作用やチーム医療を学び、患者さんの命と健康を支える。', careers: '病院薬剤師、調剤薬局、製薬会社、公務員（麻薬取締官・保健所等）など', tags: ['med_license', 'med_research', 'chem_env', 'welfare'], styles: ['support', 'investigate'] },
+      { id: 'dwc-nursing', group: 'dwc', campus: '京田辺校地（同女）', filterKey: 'dwc', name: '同志社女子大学 看護学部', sub: '看護学科（看護師・保健師養成）', summary: '同志社大学にはない「看護師・保健師」を目指せる学部。豊かな教養と実践的な実習で、患者さんや家族の心に寄り添う医療人を育てる。', careers: '病院看護師、保健師、助産師（専攻科・大学院等）、養護教諭など', tags: ['med_license', 'welfare', 'psychology', 'med_research'], styles: ['support', 'communicate'] },
+      { id: 'dwc-liberal-arts', group: 'dwc', campus: '京田辺校地（同女）', filterKey: 'dwc', name: '同志社女子大学 学芸学部', sub: '音楽学科・メディア創造学科・国際教養学科', summary: '音楽の実技（ピアノ・声楽・管弦打楽器など）や、映像・Web・デザイン制作、国際教養まで「表現する力」を実践的に伸ばせる！', careers: '音楽家・音楽講師、映像・デザイン・広告、ITクリエイター、グローバル企業など', tags: ['art_music', 'media_sns', 'languages', 'abroad'], styles: ['create', 'communicate'] },
+      { id: 'dwc-human-life', group: 'dwc', campus: '今出川校地（同女）', filterKey: 'dwc', name: '同志社女子大学 生活科学部', sub: '人間生活学科・食物栄養科学科（管理栄養士等）', summary: '「衣・食・住」を科学する！管理栄養士や食品開発を目指す食物栄養、インテリア・ファッション・住まいを学ぶ人間生活の2学科。', careers: '管理栄養士、食品メーカー企画・開発、住宅・インテリア・アパレル業界など', tags: ['food_life', 'architecture', 'sports_health', 'chem_env', 'med_license'], styles: ['create', 'support'] },
+      { id: 'dwc-modern-social', group: 'dwc', campus: '京田辺校地（同女）', filterKey: 'dwc', name: '同志社女子大学 現代社会学部', sub: '社会システム学科・現代こども学科', summary: '同志社大では取りにくい「小学校教諭・幼稚園教諭・保育士」を目指せる現代こども学科や、社会・ビジネス・観光を学ぶ社会システム学科がある。', careers: '小学校・幼稚園教諭、保育士、一般企業、観光・サービス、公務員など', tags: ['kids_edu', 'welfare', 'town_policy', 'business'], styles: ['support', 'communicate'] },
+      { id: 'dwc-culture', group: 'dwc', campus: '今出川校地（同女）', filterKey: 'dwc', name: '同志社女子大学 表象文化学部', sub: '英語英文学科・日本語日本文学科', summary: 'ことば・文学・映画・演劇などの表現文化を少人数で丁寧に学ぶ。英語教育や日本語表現力をじっくり高めたい人にピッタリ。', careers: '英語・国語教員、出版・メディア、航空・旅行、一般企業の企画・広報など', tags: ['books', 'languages', 'history_phil', 'media_sns'], styles: ['investigate', 'communicate', 'create'] },
+      // 学外の進路 (8)
+      { id: 'ext-med-vet', group: 'external', campus: '学外：国公立・私立大', filterKey: 'external', name: '医学部・歯学部・獣医学部', sub: '医師・歯科医師・獣医師を目指す（6年制）', summary: '同志社にはない専門学部。人や動物の命を直接救うプロを目指すなら外部受験が必要！高校で理系科目（数Ⅲ・物理/化学/生物）をしっかり選択しよう。', careers: '医師、歯科医師、獣医師、医学研究者など', tip: '中高ポイント：高い基礎学力＋理科・数学の早期準備。オープンキャンパスや病院・動物病院の体験も◎', tags: ['med_license', 'med_research', 'nature_animals', 'welfare'], styles: ['support', 'investigate'] },
+      { id: 'ext-architecture', group: 'external', campus: '学外：国公立・私立大', filterKey: 'external', name: '建築学部・建築学科・都市デザイン', sub: '一級建築士・空間デザイナーを目指す', summary: '同志社大学には建築学科がないため、建物・街並み・空間を本格的に設計したいなら外部の工学部建築学科・建築学部・芸術系大学が有力！', careers: '建築家・一級建築士、建設会社（ゼネコン）、ハウスメーカー、空間デザイナーなど', tip: '中高ポイント：数学・物理だけでなく、デッサンや空間への興味、京都の建築めぐりも大きな財産に！', tags: ['architecture', 'art_music', 'town_policy', 'physics_space'], styles: ['create', 'investigate'] },
+      { id: 'ext-art-music', group: 'external', campus: '学外：美大・芸大・音大', filterKey: 'external', name: '美術大学・芸術大学・音楽大学', sub: 'グラフィック・ファッション・映像・舞台・演奏を実技で極める', summary: '作品づくりや演奏そのものを毎日とことん極めたいなら美大・芸大・音大という道も。京都にも京都市立芸術大学や京都芸術大学など魅力的な選択肢が豊富！', careers: 'デザイナー、イラストレーター、映像・アニメ制作、ゲームクリエイター、演奏家など', tip: '中高ポイント：デッサンや実技対策は時間がかかるため、中学〜高1から部活や教室で作品づくりを楽しもう。', tags: ['art_music', 'media_sns', 'architecture', 'food_life'], styles: ['create'] },
+      { id: 'ext-agri-bio', group: 'external', campus: '学外：国公立・私立農大', filterKey: 'external', name: '農学部・水産学部・海洋・環境系', sub: '動物・植物・食料・海・生態系を守る', summary: '同志社にはない農学・森林・海洋・動物行動学の分野！生き物や自然環境、未来の食料生産をフィールドワークと科学で研究できる。', careers: '食品・飲料メーカー研究、環境調査・自然保護、動物園・水族館、農業ビジネスなど', tip: '中高ポイント：理科（生物・化学）が好きなら大注目！京大農学部など国公立大は選択肢がとても広い。', tags: ['nature_animals', 'chem_env', 'food_life', 'global_issues'], styles: ['investigate', 'support'] },
+      { id: 'ext-rehab-edu', group: 'external', campus: '学外：医療系大・教育大', filterKey: 'external', name: 'リハビリ専門職・特別支援・教育大学', sub: '理学療法士・作業療法士・言語聴覚士・教員養成など', summary: 'ケガや病気からの回復を支えるリハビリ系国家資格や、子ども・特別支援教育を専門的に学ぶ国立教育大学・医療系大学という進路。', careers: '理学療法士(PT)、作業療法士(OT)、言語聴覚士(ST)、小中高・特別支援学校教員など', tip: '中高ポイント：スポーツ好き×医療なら理学療法士、ことば×人支援なら言語聴覚士など、組み合わせで視野が広がる！', tags: ['med_license', 'sports_health', 'kids_edu', 'welfare', 'psychology'], styles: ['support', 'communicate'] },
+      { id: 'ext-overseas', group: 'external', campus: '学外：海外大学（欧米・アジア等）', filterKey: 'external', name: '海外大学への直接進学・リベラルアーツ', sub: 'アメリカ・イギリス・カナダ・オーストラリア・アジアの大学', summary: '同志社の充実した英語教育・海外研修をステップに、高校卒業後に海外の大学へ直接進学する道も！多国籍な仲間と専門を広く深く学べる。', careers: 'グローバル企業、国際機関、研究者、起業家、海外拠点での専門職など', tip: '中高ポイント：中学の海外研修・ターム留学や英検/IELTS・高校の評定（成績）づくりが強力な武器になる！', tags: ['abroad', 'languages', 'global_issues', 'business', 'it_ai'], styles: ['move', 'communicate'] },
+      { id: 'ext-national-research', group: 'external', campus: '学外：国公立大学・他私立大', filterKey: 'external', name: '難関国公立大・他大学での専門チャレンジ', sub: '京大・阪大・神戸大・東大・ICU・早慶など', summary: '「もっと少人数で最先端研究をしたい」「あえて外の世界で新しい仲間と切磋琢磨したい」という理由で外部受験に挑戦する同志社高生も毎年たくさんいる！', careers: '研究者、国家公務員、グローバル企業、法曹・医療・最先端テクノロジーなど', tip: '中高ポイント：同志社高の自由選択科目や土曜特別補講を活用しつつ、高1〜高2から共通テスト科目を意識するとスムーズ。', tags: ['math_data', 'physics_space', 'law_politics', 'economy', 'history_phil', 'it_ai'], styles: ['investigate', 'move'] },
+      { id: 'ext-vocational-creator', group: 'external', campus: '学外：専門学校・プロの世界', filterKey: 'external', name: '専門職・クリエイター・起業・アスリート', sub: 'パティシエ・ファッション・美容・IT・エンタメ・独立など', summary: '4年制大学だけがゴールじゃない！専門学校で現場スキルを磨いたり、大学で学びながら起業・発信・競技を極める「かけ算の進路」も増えている。', careers: 'パティシエ・料理人、ファッションデザイナー、声優・俳優、起業家、プロスポーツなど', tip: '中高ポイント：好きなことを「趣味のまま」にせず、大会・コンテスト・学園祭・SNS発信などで外に出してみよう！', tags: ['food_life', 'art_music', 'sports_health', 'media_sns', 'business'], styles: ['create', 'move'] }
+    ];
+
+    const STORAGE_KEY = 'doshisha_jhs1_career_worksheet_v1';
+    let state = {
+      name: '',
+      date: new Date().toISOString().slice(0, 10),
+      qLikes: '',
+      qSchool: '',
+      qCurious: '',
+      styles: [],
+      interests: [],
+      savedIds: [],
+      compareNotes: [
+        { customName: '', category: '', why: '', question: '', future: '' },
+        { customName: '', category: '', why: '', question: '', future: '' },
+        { customName: '', category: '', why: '', question: '', future: '' }
+      ],
+      feeling: '',
+      actions: ['', '', ''],
+      parentMemo: '',
+      activeTab: 'step1',
+      catalogFilter: 'all'
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+          if (!Array.isArray(state.compareNotes) || state.compareNotes.length < 3) {
+            state.compareNotes = [
+              { customName: '', category: '', why: '', question: '', future: '' },
+              { customName: '', category: '', why: '', question: '', future: '' },
+              { customName: '', category: '', why: '', question: '', future: '' }
+            ];
+          }
+          if (!Array.isArray(state.actions) || state.actions.length < 3) state.actions = ['', '', ''];
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const ind = document.getElementById('save-indicator');
+        if (ind) {
+          ind.textContent = '保存しました ✓';
+          clearTimeout(window._saveTimer);
+          window._saveTimer = setTimeout(() => { ind.textContent = 'この端末に自動保存'; }, 1200);
+        }
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById('panel-' + tabId);
+      if (activePanel) activePanel.classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('tab-active', btn.dataset.tab === tabId);
+      });
+      if (tabId === 'step2') renderMatchResults();
+      if (tabId === 'step3') renderCompareCards();
+      if (tabId === 'catalog') renderCatalog();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveState();
+    }
+
+    function renderStyleOptions() {
+      const container = document.getElementById('style-options');
+      container.innerHTML = WORK_STYLES.map(s => {
+        const checked = state.styles.includes(s.id);
+        return `
+          <button type="button" onclick="toggleStyle('${s.id}')" class="style-btn ${checked ? 'chip-active' : ''}">
+            <span class="font-bold">${checked ? '☑' : '☐'}</span>
+            <span>
+              <span class="font-bold" style="display:block;">${escapeHtml(s.label)}</span>
+              <span class="text-xs" style="opacity:${checked ? '0.92' : '0.78'};">${escapeHtml(s.desc)}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleStyle(id) {
+      state.styles = state.styles.includes(id) ? state.styles.filter(x => x !== id) : [...state.styles, id];
+      renderStyleOptions();
+      renderMatchResults();
+      saveState();
+    }
+
+    function renderInterestGroups() {
+      const container = document.getElementById('interest-groups');
+      container.innerHTML = INTEREST_GROUPS.map(g => {
+        const chips = g.items.map(item => {
+          const active = state.interests.includes(item.id);
+          return `<button type="button" onclick="toggleInterest('${item.id}')" class="chip ${active ? 'chip-active' : ''}">${active ? '✓ ' : ''}${escapeHtml(item.label)}</button>`;
+        }).join('');
+        return `<div class="stack-xs"><div class="text-xs font-bold muted">${escapeHtml(g.title)}</div><div class="btn-row">${chips}</div></div>`;
+      }).join('');
+      updateStats();
+    }
+
+    function toggleInterest(id) {
+      state.interests = state.interests.includes(id) ? state.interests.filter(x => x !== id) : [...state.interests, id];
+      renderInterestGroups();
+      renderMatchResults();
+      saveState();
+    }
+
+    function clearInterests() {
+      state.interests = [];
+      renderInterestGroups();
+      renderMatchResults();
+      saveState();
+    }
+
+    function getInterestLabel(id) {
+      for (const g of INTEREST_GROUPS) {
+        const found = g.items.find(x => x.id === id);
+        if (found) return found.label;
+      }
+      return id;
+    }
+
+    function scorePaths() {
+      const selectedTags = new Set(state.interests);
+      const selectedStyles = new Set(state.styles);
+      return ALL_PATHS.map(path => {
+        const matchedTags = path.tags.filter(t => selectedTags.has(t));
+        const matchedStyles = (path.styles || []).filter(s => selectedStyles.has(s));
+        const rawScore = matchedTags.length * 3 + (matchedTags.length > 0 ? matchedStyles.length : 0);
+        const maxPossible = Math.max(1, Math.min(path.tags.length, selectedTags.size) * 3 + 1);
+        const pct = matchedTags.length === 0 ? 0 : Math.min(99, Math.round((rawScore / maxPossible) * 85 + matchedTags.length * 5));
+        return { ...path, matchedTags, matchedStyles, score: rawScore, pct };
+      });
+    }
+
+    function renderPathCard(item, accentType) {
+      const isSaved = state.savedIds.includes(item.id);
+      const badgeClass = accentType === 1 ? 'badge' : accentType === 2 ? 'badge badge-2' : 'badge badge-3';
+      const barClass = accentType === 1 ? 'bar-fill-1' : accentType === 2 ? 'bar-fill-2' : 'bar-fill-3';
+      const matchedLabels = (item.matchedTags || []).map(getInterestLabel);
+
+      return `
+        <div class="path-card">
+          <div class="stack-xs">
+            <div class="path-card-head">
+              <div>
+                <span class="${badgeClass}">${escapeHtml(item.campus)}</span>
+                <h4>${escapeHtml(item.name)}</h4>
+                <div class="text-xs muted">${escapeHtml(item.sub)}</div>
+              </div>
+              <button type="button" onclick="toggleSavePath('${item.id}')" class="btn-sm ${isSaved ? 'chip-active' : ''}" style="flex-shrink:0;">
+                ${isSaved ? '★ 追加済み' : '☆ 気になる'}
+              </button>
+            </div>
+
+            ${item.pct > 0 ? `
+              <div>
+                <div style="display:flex;justify-content:space-between;" class="text-xs">
+                  <span class="muted">興味とのマッチ度</span>
+                  <span class="font-bold">${item.pct}%</span>
+                </div>
+                <div class="bar-track" style="margin-top:3px;"><div class="${barClass}" style="width:${item.pct}%"></div></div>
+              </div>
+            ` : ''}
+
+            <p class="text-xs">${escapeHtml(item.summary)}</p>
+
+            ${matchedLabels.length > 0 ? `
+              <div class="btn-row">
+                ${matchedLabels.map(lbl => `<span class="text-xs" style="padding:2px 7px;border-radius:6px;border:1px solid var(--border);background:var(--card);">✓ ${escapeHtml(lbl)}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="text-xs muted stack-xs" style="padding-top:8px;border-top:1px solid var(--border-soft);">
+            <div><strong style="color:var(--fg);">将来のイメージ：</strong>${escapeHtml(item.careers)}</div>
+            ${item.tip ? `<div><strong style="color:var(--fg);">${escapeHtml(item.tip)}</strong></div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMatchResults() {
+      const emptyEl = document.getElementById('match-empty');
+      const resultsEl = document.getElementById('match-results');
+      if (state.interests.length === 0) {
+        emptyEl.classList.remove('hidden');
+        resultsEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      resultsEl.classList.remove('hidden');
+
+      const scored = scorePaths();
+      const du = scored.filter(p => p.group === 'doshisha' && p.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
+      const dwc = scored.filter(p => p.group === 'dwc' && p.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
+      const ext = scored.filter(p => p.group === 'external' && p.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
+
+      document.getElementById('results-doshisha').innerHTML = du.length
+        ? du.map(p => renderPathCard(p, 1)).join('')
+        : '<p class="text-xs muted">選んだキーワードは、下の「同志社女子大学」や「学外の進路」に特に強く当てはまっています！</p>';
+
+      document.getElementById('results-dwc').innerHTML = dwc.length
+        ? dwc.map(p => renderPathCard(p, 2)).join('')
+        : '<p class="text-xs muted">現在の選択では同志社大学や学外の進路がより強くマッチしています（⑤ずかんで全6学部も見られます）。</p>';
+
+      document.getElementById('results-external').innerHTML = ext.length
+        ? ext.map(p => renderPathCard(p, 3)).join('')
+        : '<p class="text-xs muted">現在の選択は同志社大学内でしっかり学べる分野です！⑤ずかんの「学外の進路」もチェックしてみよう。</p>';
+    }
+
+    function toggleSavePath(pathId) {
+      const pathObj = ALL_PATHS.find(p => p.id === pathId);
+      if (!pathObj) return;
+      if (state.savedIds.includes(pathId)) {
+        state.savedIds = state.savedIds.filter(x => x !== pathId);
+        const slotIdx = state.compareNotes.findIndex(n => n.customName === pathObj.name);
+        if (slotIdx !== -1) {
+          state.compareNotes[slotIdx].customName = '';
+          state.compareNotes[slotIdx].category = '';
+        }
+        showToast('★気になるリストから外しました');
+      } else {
+        if (state.savedIds.length >= 3) {
+          showToast('★は3つまで選べます（どれかを外してね）');
+          return;
+        }
+        state.savedIds.push(pathId);
+        let emptyIdx = state.compareNotes.findIndex(n => !n.customName.trim());
+        if (emptyIdx === -1) emptyIdx = state.savedIds.length - 1;
+        if (emptyIdx >= 0 && emptyIdx < 3) {
+          state.compareNotes[emptyIdx].customName = pathObj.name;
+          state.compareNotes[emptyIdx].category = pathObj.group === 'doshisha' ? '同志社大学（学内）'
+            : pathObj.group === 'dwc' ? '同志社女子大学（学内）' : '学外の進路';
+        }
+        showToast('★ 進路くらべ（③）に追加しました');
+      }
+      updateStats();
+      renderMatchResults();
+      renderCatalog();
+      renderCompareCards();
+      saveState();
+    }
+
+    function renderCompareCards() {
+      const container = document.getElementById('compare-cards');
+      container.innerHTML = [0, 1, 2].map(i => {
+        const note = state.compareNotes[i] || { customName: '', category: '', why: '', question: '', future: '' };
+        return `
+          <div class="subcard stack-xs">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge">候補 ${i + 1}</span>
+              ${note.category ? `<span class="text-xs muted">${escapeHtml(note.category)}</span>` : ''}
+            </div>
+            <div>
+              <label class="text-xs muted" style="display:block;margin-bottom:3px;">学部・進路名</label>
+              <input type="text" value="${escapeHtml(note.customName)}" placeholder="例：同志社大学 文化情報学部 / 美大など" oninput="updateCompare(${i}, 'customName', this.value)" />
+            </div>
+            <div>
+              <label class="text-xs muted" style="display:block;margin-bottom:3px;">どこに「いいな！」と思った？</label>
+              <textarea rows="2" placeholder="例：文系と理系のいいとこ取りで面白そう！" oninput="updateCompare(${i}, 'why', this.value)">${escapeHtml(note.why)}</textarea>
+            </div>
+            <div>
+              <label class="text-xs muted" style="display:block;margin-bottom:3px;">もっと調べてみたいこと・疑問</label>
+              <textarea rows="2" placeholder="例：数学はどれくらい必要？京田辺キャンパスってどんな感じ？" oninput="updateCompare(${i}, 'question', this.value)">${escapeHtml(note.question)}</textarea>
+            </div>
+            <div>
+              <label class="text-xs muted" style="display:block;margin-bottom:3px;">卒業後のイメージ（ざっくりでOK！）</label>
+              <input type="text" value="${escapeHtml(note.future)}" placeholder="例：好きなエンタメをデータで企画する仕事" oninput="updateCompare(${i}, 'future', this.value)" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCompare(idx, field, val) {
+      state.compareNotes[idx][field] = val;
+      saveState();
+    }
+
+    function renderFeelingOptions() {
+      const container = document.getElementById('feeling-options');
+      container.innerHTML = FEELING_OPTIONS.map(opt => {
+        const active = state.feeling === opt;
+        return `<button type="button" onclick="selectFeeling('${escapeHtml(opt)}')" style="text-align:left;font-weight:500;" class="${active ? 'chip-active' : ''}">${active ? '● ' : '○ '}${escapeHtml(opt)}</button>`;
+      }).join('');
+    }
+
+    function selectFeeling(opt) {
+      state.feeling = opt;
+      renderFeelingOptions();
+      saveState();
+    }
+
+    function setCatalogFilter(key) {
+      state.catalogFilter = key;
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        btn.classList.toggle('tab-active', btn.dataset.filter === key);
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('catalog-search')?.value || '').trim().toLowerCase();
+      const filtered = ALL_PATHS.filter(p => {
+        if (state.catalogFilter !== 'all' && p.filterKey !== state.catalogFilter) return false;
+        if (!q) return true;
+        const hay = `${p.name} ${p.sub} ${p.summary} ${p.careers} ${p.campus} ${p.tags.map(getInterestLabel).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+      const grid = document.getElementById('catalog-grid');
+      if (!filtered.length) {
+        grid.innerHTML = '<p class="text-xs muted" style="text-align:center;padding:24px;">該当する学部・進路が見つかりませんでした。</p>';
+        return;
+      }
+      grid.innerHTML = filtered.map(p => renderPathCard({ ...p, pct: 0, matchedTags: [] }, p.group === 'doshisha' ? 1 : p.group === 'dwc' ? 2 : 3)).join('');
+    }
+
+    function appendHint(elId, text) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const cur = el.value.trim();
+      el.value = cur ? `${cur}、${text}` : text;
+      handleFieldChange();
+    }
+
+    function fillActionHint(text) {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById('action-' + i);
+        if (el && !el.value.trim()) { el.value = text; handleFieldChange(); return; }
+      }
+      const el3 = document.getElementById('action-3');
+      if (el3) { el3.value = text; handleFieldChange(); }
+    }
+
+    function handleFieldChange() {
+      state.name = document.getElementById('student-name').value;
+      state.date = document.getElementById('sheet-date').value;
+      state.qLikes = document.getElementById('q-likes').value;
+      state.qSchool = document.getElementById('q-school').value;
+      state.qCurious = document.getElementById('q-curious').value;
+      state.actions = [
+        document.getElementById('action-1').value,
+        document.getElementById('action-2').value,
+        document.getElementById('action-3').value
+      ];
+      state.parentMemo = document.getElementById('parent-memo').value;
+      saveState();
+    }
+
+    function updateStats() {
+      document.getElementById('stat-interests').textContent = state.interests.length;
+      document.getElementById('stat-saved').textContent = state.savedIds.length;
+    }
+
+    function copySummaryForLine() {
+      const scored = scorePaths();
+      const topDu = scored.filter(p => p.group === 'doshisha' && p.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+      const topDwc = scored.filter(p => p.group === 'dwc' && p.score > 0).sort((a, b) => b.score - a.score).slice(0, 2);
+      const topExt = scored.filter(p => p.group === 'external' && p.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+
+      const lines = [
+        `【進路ワークシートまとめ】${state.name ? state.name + ' ' : ''}(${state.date})`,
+        '',
+        '■ 好き・気になること',
+        state.qLikes ? `・好きなこと：${state.qLikes}` : '',
+        state.qSchool ? `・学校で面白いこと：${state.qSchool}` : '',
+        state.qCurious ? `・世の中で気になること：${state.qCurious}` : '',
+        state.styles.length ? `・ワクワクする動き方：${state.styles.map(id => WORK_STYLES.find(s => s.id === id)?.label || id).join('、')}` : '',
+        '',
+        state.interests.length ? `■ 選んだ興味キーワード（${state.interests.length}個）\n${state.interests.map(getInterestLabel).join('／')}` : '',
+        topDu.length ? `\n■ おすすめ同志社大学：${topDu.map(p => `${p.name.replace('同志社大学 ', '')}(${p.pct}%)`).join('、')}` : '',
+        topDwc.length ? `■ おすすめ同志社女子大：${topDwc.map(p => `${p.name.replace('同志社女子大学 ', '')}(${p.pct}%)`).join('、')}` : '',
+        topExt.length ? `■ 学外の進路候補：${topExt.map(p => `${p.name}(${p.pct}%)`).join('、')}` : '',
+        '',
+        '■ 気になった進路くらべ',
+        ...state.compareNotes.map((n, i) => n.customName ? `候補${i + 1}：${n.customName}${n.why ? '（いいなと思った点：' + n.why + '）' : ''}${n.question ? '［疑問：' + n.question + '］' : ''}` : ''),
+        state.feeling ? `・いまの気持ち：${state.feeling}` : '',
+        '',
+        '■ 中1の小さな一歩',
+        ...state.actions.map((a, i) => a ? `${i + 1}. ${a}` : ''),
+        state.parentMemo ? `\n■ 親子メモ：${state.parentMemo}` : ''
+      ].filter(Boolean).join('\n');
+
+      if (navigator.share) {
+        navigator.share({ title: '進路ワークシートまとめ', text: lines }).catch(() => fallbackCopy(lines));
+      } else {
+        fallbackCopy(lines);
+      }
+    }
+
+    function fallbackCopy(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('まとめをコピーしました！LINE等に貼り付けできます')).catch(() => prompt('コピーして共有してください', text));
+      } else {
+        prompt('コピーして共有してください', text);
+      }
+    }
+
+    function resetAll() {
+      if (!confirm('入力した内容とチェックをすべてリセットしますか？')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        name: '', date: new Date().toISOString().slice(0, 10),
+        qLikes: '', qSchool: '', qCurious: '', styles: [], interests: [], savedIds: [],
+        compareNotes: [
+          { customName: '', category: '', why: '', question: '', future: '' },
+          { customName: '', category: '', why: '', question: '', future: '' },
+          { customName: '', category: '', why: '', question: '', future: '' }
+        ],
+        feeling: '', actions: ['', '', ''], parentMemo: '', activeTab: 'step1', catalogFilter: 'all'
+      };
+      syncInputsFromState();
+      renderAll();
+      showToast('リセットしました');
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('student-name').value = state.name || '';
+      document.getElementById('sheet-date').value = state.date || '';
+      document.getElementById('q-likes').value = state.qLikes || '';
+      document.getElementById('q-school').value = state.qSchool || '';
+      document.getElementById('q-curious').value = state.qCurious || '';
+      document.getElementById('action-1').value = state.actions[0] || '';
+      document.getElementById('action-2').value = state.actions[1] || '';
+      document.getElementById('action-3').value = state.actions[2] || '';
+      document.getElementById('parent-memo').value = state.parentMemo || '';
+    }
+
+    function buildPrintHtml(mode) {
+      const isBlank = mode === 'blank';
+      const nameStr = isBlank ? '　　　　　　　　　　' : (escapeHtml(state.name) || '　　　　　　');
+      const dateStr = isBlank ? '202　年　　月　　日' : escapeHtml(state.date || '');
+      const textOrLines = (val, n = 2) => (!isBlank && val && val.trim())
+        ? `<div style="white-space:pre-wrap;min-height:${n * 18}px;padding-top:2px;">${escapeHtml(val)}</div>`
+        : Array.from({ length: n }).map(() => '<div class="print-line"></div>').join('');
+
+      const styleBadges = WORK_STYLES.map(s => {
+        const c = !isBlank && state.styles.includes(s.id);
+        return `<span class="print-tag ${c ? 'print-tag-checked' : ''}">${c ? '☑' : '☐'} ${escapeHtml(s.label)}</span>`;
+      }).join('');
+
+      const interestGrid = INTEREST_GROUPS.map(g => {
+        const items = g.items.map(item => {
+          const c = !isBlank && state.interests.includes(item.id);
+          return `<span class="print-tag ${c ? 'print-tag-checked' : ''}">${c ? '☑' : '☐'} ${escapeHtml(item.label)}</span>`;
+        }).join('');
+        return `<div style="margin-bottom:4px;"><strong style="font-size:8.5pt;">【${escapeHtml(g.title)}】</strong> ${items}</div>`;
+      }).join('');
+
+      let matchSummaryHtml = '';
+      if (!isBlank && state.interests.length > 0) {
+        const scored = scorePaths();
+        const topDu = scored.filter(p => p.group === 'doshisha' && p.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
+        const topDwc = scored.filter(p => p.group === 'dwc' && p.score > 0).sort((a, b) => b.score - a.score).slice(0, 2);
+        const topExt = scored.filter(p => p.group === 'external' && p.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+        matchSummaryHtml = `
+          <div class="print-box print-avoid-break">
+            <div style="font-weight:700;font-size:9.5pt;margin-bottom:4px;">興味チェックからのおすすめ候補</div>
+            <div style="font-size:8.5pt;margin-bottom:3px;"><strong>同志社大学：</strong>${topDu.length ? topDu.map(p => `${escapeHtml(p.name.replace('同志社大学 ', ''))}（${p.pct}%）`).join(' ／ ') : '—'}</div>
+            <div style="font-size:8.5pt;margin-bottom:3px;"><strong>同志社女子大学：</strong>${topDwc.length ? topDwc.map(p => `${escapeHtml(p.name.replace('同志社女子大学 ', ''))}（${p.pct}%）`).join(' ／ ') : '—'}</div>
+            <div style="font-size:8.5pt;"><strong>学外の進路：</strong>${topExt.length ? topExt.map(p => `${escapeHtml(p.name)}（${p.pct}%）`).join(' ／ ') : '—'}</div>
+          </div>`;
+      }
+
+      const compareRows = [0, 1, 2].map(i => {
+        const n = isBlank ? { customName: '', why: '', question: '', future: '' } : state.compareNotes[i];
+        return `<tr>
+          <td style="width:22%;font-weight:700;">${isBlank ? `候補 ${i + 1}：<br><br>` : (escapeHtml(n.customName) || `候補 ${i + 1}`)}</td>
+          <td style="width:28%;">${isBlank ? '<div style="height:34px;"></div>' : escapeHtml(n.why)}</td>
+          <td style="width:28%;">${isBlank ? '<div style="height:34px;"></div>' : escapeHtml(n.question)}</td>
+          <td style="width:22%;">${isBlank ? '<div style="height:34px;"></div>' : escapeHtml(n.future)}</td>
+        </tr>`;
+      }).join('');
+
+      const feelingLine = FEELING_OPTIONS.map(opt => {
+        const active = !isBlank && state.feeling === opt;
+        return `<span class="print-tag ${active ? 'print-tag-checked' : ''}">${active ? '●' : '○'} ${escapeHtml(opt)}</span>`;
+      }).join('');
+
+      const duRows = ALL_PATHS.filter(p => p.group === 'doshisha').map(p => `<tr><td style="font-weight:700;white-space:nowrap;">${escapeHtml(p.name.replace('同志社大学 ', ''))}</td><td style="white-space:nowrap;">${escapeHtml(p.campus.replace('校地', ''))}</td><td>${escapeHtml(p.summary)}</td></tr>`).join('');
+      const dwcRows = ALL_PATHS.filter(p => p.group === 'dwc').map(p => `<tr><td style="font-weight:700;white-space:nowrap;">${escapeHtml(p.name.replace('同志社女子大学 ', ''))}</td><td>${escapeHtml(p.sub)}：${escapeHtml(p.summary)}</td></tr>`).join('');
+      const extRows = ALL_PATHS.filter(p => p.group === 'external').map(p => `<tr><td style="font-weight:700;width:28%;">${escapeHtml(p.name)}</td><td>${escapeHtml(p.summary)}</td></tr>`).join('');
+
+      return `
+        <div>
+          <div class="print-header-bar" style="display:flex;justify-content:space-between;align-items:flex-end;">
+            <div>
+              <div style="font-size:8.5pt;color:#4c1d95;font-weight:700;">同志社中学校 1年生向け 進路探究ワークシート</div>
+              <div style="font-size:15pt;font-weight:800;">わたしの「好き」から見つける進路マップ</div>
+            </div>
+            <div style="text-align:right;font-size:9pt;">
+              <div>記入日：${dateStr}</div>
+              <div>なまえ：<u>${nameStr}</u></div>
+            </div>
+          </div>
+          <div class="print-section-title">STEP 1：わたしの「好き・気になる」を書き出してみよう</div>
+          <div class="print-box print-avoid-break"><div style="font-weight:700;font-size:9.5pt;">1. 時間を忘れてしまう「好き」なこと</div>${textOrLines(state.qLikes, 2)}</div>
+          <div class="print-box print-avoid-break"><div style="font-weight:700;font-size:9.5pt;">2. 授業や学校生活で「おもしろい！」と感じたこと</div>${textOrLines(state.qSchool, 2)}</div>
+          <div class="print-box print-avoid-break"><div style="font-weight:700;font-size:9.5pt;">3. 気になる「世の中のこと・人のこと」</div>${textOrLines(state.qCurious, 2)}</div>
+          <div class="print-box print-avoid-break"><div style="font-weight:700;font-size:9.5pt;margin-bottom:4px;">4. やっていてワクワクする動き方</div><div>${styleBadges}</div></div>
+          <div class="print-section-title">STEP 2：気になるキーワードにチェック！</div>
+          <div class="print-box print-avoid-break">${interestGrid}</div>
+          ${matchSummaryHtml}
+        </div>
+        <div class="print-page-break">
+          <div class="print-section-title">STEP 3：気になった進路をくらべてみよう</div>
+          <table class="print-table" style="margin-bottom:8px;">
+            <thead><tr><th>気になった学部・進路</th><th>どこに「いいな！」と思った？</th><th>もっと調べてみたいこと・疑問</th><th>卒業後のイメージ</th></tr></thead>
+            <tbody>${compareRows}</tbody>
+          </table>
+          <div class="print-box print-avoid-break"><div style="font-weight:700;font-size:9.5pt;margin-bottom:4px;">いまの素直な気持ち</div><div>${feelingLine}</div></div>
+          <div class="print-section-title">STEP 4：同志社中高 6年間の見通し＆「中1の小さな一歩」</div>
+          <table class="print-table" style="margin-bottom:8px;">
+            <thead><tr><th style="width:25%;">中1〜中2</th><th style="width:25%;">中3〜高1</th><th style="width:25%;">高2</th><th style="width:25%;">高3</th></tr></thead>
+            <tbody><tr><td>「好き」のタネ集め。部活・学園祭・読書・同中学びプロジェクトを楽しむ。</td><td>視野を広げる。海外研修・オープンキャンパスへ。高1は幅広く学ぶ。</td><td>自由選択科目(6h)で興味を深める。学外受験は必要科目を確認。</td><td>自由選択(14h)＋探究講座・大学連携講座を活用し、推薦または外部受験へ！</td></tr></tbody>
+          </table>
+          <div class="print-box print-avoid-break">
+            <div style="font-weight:700;font-size:9.5pt;margin-bottom:4px;">中1のうちにやってみたい「ちいさな一歩」3つ</div>
+            <div style="font-size:9pt;margin-bottom:4px;">① ${!isBlank && state.actions[0] ? escapeHtml(state.actions[0]) : '<span style="display:inline-block;width:92%;border-bottom:1px dotted #9ca3af;">&nbsp;</span>'}</div>
+            <div style="font-size:9pt;margin-bottom:4px;">② ${!isBlank && state.actions[1] ? escapeHtml(state.actions[1]) : '<span style="display:inline-block;width:92%;border-bottom:1px dotted #9ca3af;">&nbsp;</span>'}</div>
+            <div style="font-size:9pt;">③ ${!isBlank && state.actions[2] ? escapeHtml(state.actions[2]) : '<span style="display:inline-block;width:92%;border-bottom:1px dotted #9ca3af;">&nbsp;</span>'}</div>
+          </div>
+          <div class="print-box print-avoid-break"><div style="font-weight:700;font-size:9.5pt;">おうちの人と話したこと・応援メッセージ欄</div>${textOrLines(state.parentMemo, 3)}</div>
+        </div>
+        <div class="print-page-break">
+          <div class="print-section-title" style="margin-top:0;">進路ずかん①：同志社大学 全14学部（今出川・京田辺）</div>
+          <table class="print-table" style="margin-bottom:8px;"><thead><tr><th style="width:20%;">学部</th><th style="width:9%;">校地</th><th>どんなことが学べる？</th></tr></thead><tbody>${duRows}</tbody></table>
+          <div class="print-section-title">進路ずかん②：同志社女子大学 全6学部（推薦制度あり）</div>
+          <table class="print-table" style="margin-bottom:8px;"><thead><tr><th style="width:20%;">学部</th><th>特徴</th></tr></thead><tbody>${dwcRows}</tbody></table>
+          <div class="print-section-title">進路ずかん③：学外での進路（同志社にない分野・他大学・海外大など）</div>
+          <table class="print-table"><thead><tr><th style="width:26%;">分野・進路</th><th>どんな道？</th></tr></thead><tbody>${extRows}</tbody></table>
+        </div>`;
+    }
+
+    function printWorksheet(mode) {
+      document.getElementById('print-sheet').innerHTML = buildPrintHtml(mode);
+      setTimeout(() => window.print(), 60);
+    }
+
+    function renderAll() {
+      renderStyleOptions();
+      renderInterestGroups();
+      renderMatchResults();
+      renderCompareCards();
+      renderFeelingOptions();
+      setCatalogFilter(state.catalogFilter || 'all');
+      switchTab(state.activeTab || 'step1');
+      updateStats();
+    }
+
+    loadState();
+    syncInputsFromState();
+    renderAll();
+  </script>
+</body>
+</html>
